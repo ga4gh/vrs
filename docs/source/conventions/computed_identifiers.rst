@@ -135,7 +135,7 @@ language.
 
 **Example**
 
-.. code:: ipython3
+.. code:: python
 
     allele = models.Allele(
       location=models.SequenceLocation(
@@ -157,7 +157,7 @@ Gives the following *binary* (UTF-8 encoded) data:
 
 For comparison, here is one of many possible JSON serializations of the same object:
 
-.. code:: ipython3
+.. code:: python
 
     allele.model_dump(exclude_none=True)
 

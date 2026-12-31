@@ -102,7 +102,7 @@ The following examples are taken from |notebooks|:
 
 To create the SeqRepoDataProxy:
 
-.. code:: ipython3
+.. code:: python
 
     from ga4gh.vrs.dataproxy import create_dataproxy
     seqrepo_rest_service_url = "seqrepo+https://services.genomicmedlab.org/seqrepo"
@@ -110,21 +110,21 @@ To create the SeqRepoDataProxy:
 
 To get the RefGet accession from a public accession identifier:
 
-.. code:: ipython3
+.. code:: python
 
     seqrepo_dataproxy.derive_refget_accession("refseq:NM_002439.5")
     'SQ.Pw3Ch0x3XWD6ljsnIfmk_NERcZCI9sNM'
 
 To get the sequence length for a given identifier:
 
-.. code:: ipython3
+.. code:: python
 
     seqrepo_dataproxy.get_length("refseq:NM_000551.3")
     4560
 
 To get the known aliases for a given identifier:
 
-.. code:: ipython3
+.. code:: python
 
     seqrepo_dataproxy.get_aliases("refseq:NM_000551.3")
     ['MD5:215137b1973c1a5afcf86be7d999574a',
@@ -138,7 +138,7 @@ To get the known aliases for a given identifier:
 
 To get the specified sequence or subsequence:
 
-.. code:: ipython3
+.. code:: python
 
     identifier = "ga4gh:SQ.v_QTc1p-MUYdgrRv4LMT6ByXIOsdw3C_"
     seqrepo_dataproxy.get_sequence(identifier, start=0, end=51)
@@ -146,14 +146,14 @@ To get the specified sequence or subsequence:
 
 To translate an identifier to a list of identifiers in the ga4gh namespace:
 
-.. code:: ipython3
+.. code:: python
 
     seqrepo_dataproxy.translate_sequence_identifier("GRCh38:19", "ga4gh")
     ['ga4gh:SQ.IIB53T8CNeJJdUqzn9V_JnRtQadwWCbl']
 
 To translate an identifier to a list of identifiers in the GRCh38 namespace:
 
-.. code:: ipython3
+.. code:: python
 
     seqrepo_dataproxy.translate_sequence_identifier("ga4gh:SQ.IIB53T8CNeJJdUqzn9V_JnRtQadwWCbl", "GRCh38")
     ['GRCh38:19', 'GRCh38:chr19']

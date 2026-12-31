@@ -25,7 +25,7 @@ Conclusions
 -  24 bytes (192 bits) of digest is *ample* for VRS uses. Arguably, we
    could choose much smaller without significant risk of collision.
 
-.. code:: ipython3
+.. code:: python
 
     import hashlib
     import math
@@ -44,7 +44,7 @@ Digest Timing
 This section provides a rationale for the selection of SHA-512 as the
 basis for the Truncated Digest.
 
-.. code:: ipython3
+.. code:: python
 
     def blob(l):
         """return binary blob of length l (POSIX only)"""
@@ -68,12 +68,12 @@ basis for the Truncated Digest.
             w = _format_time(t.worst),
         )
 
-.. code:: ipython3
+.. code:: python
 
     blob_lengths = [100, 1000, 10000, 100000, 1000000]
     blobs = [blob(l) for l in blob_lengths]
 
-.. code:: ipython3
+.. code:: python
 
     table_rows = []
     table_rows += [["algorithm"] + list(map(str,blob_lengths))]
@@ -343,7 +343,7 @@ Solving for the number of messages:
 
 This equation is not used further in this analysis.
 
-.. code:: ipython3
+.. code:: python
 
     def b2B3(b):
         """Convert bits b to Bytes, rounded up modulo 3
@@ -367,12 +367,12 @@ This equation is not used further in this analysis.
             return "-"
         return b2B3(b)
 
-.. code:: ipython3
+.. code:: python
 
     m_bins = [1E6, 1E9, 1E12, 1E15, 1E18, 1E21, 1E24, 1E30]
     P_bins = [1E-30, 1E-27, 1E-24, 1E-21, 1E-18, 1E-15, 1E-12, 1E-9, 1E-6, 1E-3, 0.5]
 
-.. code:: ipython3
+.. code:: python
 
     table_rows = []
     table_rows += [["#m"] + ["P<={P}".format(P=P) for P in P_bins]]
